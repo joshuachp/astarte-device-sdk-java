@@ -12,6 +12,7 @@ import java.security.PrivateKey;
 import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
 import javax.net.ssl.*;
+import org.astarteplatform.devicesdk.crypto.AstarteSslUtils;
 
 class AstarteAndroidMutualSSLSocketFactory extends SSLSocketFactory {
   private SSLSocketFactory internalSSLSocketFactory;
@@ -101,7 +102,7 @@ class AstarteAndroidMutualSSLSocketFactory extends SSLSocketFactory {
         };
 
     // finally, create SSL socket factory
-    SSLContext context = SSLContext.getInstance("TLSv1.2");
+    SSLContext context = SSLContext.getInstance("TLS");
     context.init(new KeyManager[] {keyManager}, trustManagers, null);
 
     internalSSLSocketFactory = context.getSocketFactory();
@@ -154,8 +155,7 @@ class AstarteAndroidMutualSSLSocketFactory extends SSLSocketFactory {
 
   private Socket enableTLSOnSocket(Socket socket) {
     if (socket instanceof SSLSocket) {
-      // Support only TLSv1.2
-      ((SSLSocket) socket).setEnabledProtocols(new String[] {"TLSv1.2"});
+      AstarteSslUtils.enableTlsProtocols((SSLSocket) socket);
       ((SSLSocket) socket)
           .addHandshakeCompletedListener(new AstarteAndroidSSLSocketHandshakeCompletedListener());
     }

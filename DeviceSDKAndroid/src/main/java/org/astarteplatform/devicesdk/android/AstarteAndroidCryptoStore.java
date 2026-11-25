@@ -110,7 +110,8 @@ class AstarteAndroidCryptoStore implements AstarteCryptoStore {
                 "AstarteCertificate", KeyProperties.PURPOSE_VERIFY | KeyProperties.PURPOSE_SIGN)
             .setDigests(
                 KeyProperties.DIGEST_NONE, KeyProperties.DIGEST_SHA256, KeyProperties.DIGEST_SHA512)
-            .setSignaturePaddings(KeyProperties.SIGNATURE_PADDING_RSA_PKCS1)
+            .setSignaturePaddings(
+                KeyProperties.SIGNATURE_PADDING_RSA_PKCS1, KeyProperties.SIGNATURE_PADDING_RSA_PSS)
             .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
             .build());
 
